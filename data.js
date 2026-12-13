@@ -20,7 +20,7 @@ export const SLIDES = [
    stats:'DASHBOARDS · REPORTING · SYSTEMS INTEGRATION', kp:'' },
  { key:'gov', title:'GovReady', color:'#39348E', dark:false, tag:'GOVERNMENT-READY', signal:'SAM STATUS',
    desc:'Service-disabled veteran-owned small business pursuing federal, state and local technology contracts.',
-   stats:'SDVOSB · SAM ACTIVE · UEI HBH1ADXNSF26 · CAGE 18VB5', kp:'' },
+   stats:'VETERAN-OWNED · SAM ACTIVE · UEI HBH1ADXNSF26 · CAGE 18VB5', kp:'' },
  { key:'contact', title:'Contact', color:'#CCF624', dark:true, tag:'START A PROJECT', signal:'INBOX',
    desc:'Nate Reynolds, Founder &amp; Managing Member. <a href="mailto:navexiateam@gmail.com">navexiateam@gmail.com</a> · <a href="tel:+14174594209">417-459-4209</a>',
    stats:'EMAIL · PHONE · CAPABILITY INQUIRY', kp:'' },

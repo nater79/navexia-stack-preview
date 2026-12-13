@@ -173,7 +173,7 @@ function gov(M) {
   put(md, new THREE.Mesh(sg, M.satinW), 0, 0, 0.07);
   const sb = put(md, new THREE.Mesh(sg, M.satinW), 0, 0, -0.07); sb.rotation.y = Math.PI;
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; put(md, sph(0.03, M.glowG), Math.cos(a) * 0.9, Math.sin(a) * 0.9, 0.09); }
-  return { g, anchors: [[anchor(md, 0.15, 0.3, 0.15), 'SDVOSB'], [anchor(md, -0.75, 0.75, 0), 'SAM ACTIVE'], [anchor(g, 0.7, 0.15, 0.3), 'CAGE 18VB5']], tick(t) {
+  return { g, anchors: [[anchor(md, 0.15, 0.3, 0.15), 'VETERAN-OWNED'], [anchor(md, -0.75, 0.75, 0), 'SAM ACTIVE'], [anchor(g, 0.7, 0.15, 0.3), 'CAGE 18VB5']], tick(t) {
     md.rotation.y = Math.sin(t * 0.7) * 0.55; md.position.y = 1.45 + 0.05 * Math.sin(t * 1.3);
   } };
 }
