@@ -1,0 +1,33 @@
+export const SLIDES = [
+ { key:'agents', title:'Agents', color:'#2B3FF0', dark:false, tag:'AI + AUTOMATION', signal:'AGENT LOAD',
+   desc:'Intelligent chatbots, voice agents and automated customer service solutions.',
+   stats:'AI AGENTS · WORKFLOW AUTOMATION · HUMAN-REVIEWED', kp:'' },
+ { key:'web', title:'Websites', color:'#F3543F', dark:false, tag:'WEB + APPS', signal:'RENDER',
+   desc:'Modern, accessible websites, web applications and customer portals.',
+   stats:'WEBSITES · WEB APPS · CUSTOMER PORTALS', kp:'' },
+ { key:'access', title:'Access', color:'#FBB223', dark:true, tag:'SECTION 508 / WCAG', signal:'A11Y AUDIT',
+   desc:'Websites designed and tested against WCAG 2.1 Level AA, including the WCAG 2.0 A and AA criteria in the Revised Section 508 Standards.',
+   stats:'WCAG 2.1 AA · SECTION 508 · KEYBOARD + CONTRAST', kp:'' },
+ { key:'software', title:'Software', color:'#CD4632', dark:false, tag:'CUSTOM SOFTWARE', signal:'BUILD',
+   desc:'Tailored applications, dashboards, management systems and digital platforms.',
+   stats:'CASE MANAGEMENT · E-SIGNATURE · PORTALS',
+   kp:'Key-personnel experience (ACED Development, proposed technical team; not Navexia past performance): KoalifyHQ · VA Claim Net' },
+ { key:'docs', title:'Documents', color:'#C3AFE3', dark:true, tag:'DOCUMENT AI', signal:'EXTRACT',
+   desc:'Automated document extraction, classification, verification and data entry.',
+   stats:'EXTRACT · CLASSIFY · VERIFY · HUMAN REVIEW', kp:'' },
+ { key:'data', title:'Dashboards', color:'#96D7CE', dark:true, tag:'DATA + INTEGRATION', signal:'TREND',
+   desc:'Dashboards, reporting and systems integration that streamline operations and improve decision-making.',
+   stats:'DASHBOARDS · REPORTING · SYSTEMS INTEGRATION', kp:'' },
+ { key:'gov', title:'GovReady', color:'#39348E', dark:false, tag:'GOVERNMENT-READY', signal:'SAM STATUS',
+   desc:'Service-disabled veteran-owned small business pursuing federal, state and local technology contracts.',
+   stats:'SDVOSB · SAM ACTIVE · UEI HBH1ADXNSF26 · CAGE 18VB5', kp:'' },
+ { key:'contact', title:'Contact', color:'#CCF624', dark:true, tag:'START A PROJECT', signal:'INBOX',
+   desc:'Nate Reynolds, Founder &amp; Managing Member. <a href="mailto:navexiateam@gmail.com">navexiateam@gmail.com</a> · <a href="tel:+14174594209">417-459-4209</a>',
+   stats:'EMAIL · PHONE · CAPABILITY INQUIRY', kp:'' },
+];
+export const TICKER = [
+ 'agent.route("intake") -> queue.ok', 'a11y.audit({ standard: "WCAG 2.1 AA" })', 'sam.status === "ACTIVE"',
+ 'entity.uei = "HBH1ADXNSF26"', 'entity.cage = "18VB5"', 'doc.extract(fields) // human-review: required',
+ 'portal.render(view: "client")', 'workflow.automate(task: "report")', 'deploy.preview({ robots: "noindex" })',
+ 'dashboard.refresh(source: "ops")', 'focus.ring.visible = true', 'contact.email = "navexiateam@gmail.com"'
+];
