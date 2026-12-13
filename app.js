@@ -31,7 +31,7 @@ key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -4,
 scene.add(key); scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a92, 0.45));
 const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(-5, 3, -4); scene.add(rim);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.2 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-const blobC = document.createElement('canvas'); blobC.width = blobC.height = 128; { const g = blobC.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+const blobC = document.createElement('canvas'); blobC.width = blobC.height = 128; { const g = blobC.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(3,22,39,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(blobC), transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.003; scene.add(blob);
 const models = buildModels(materials());
 const holders = models.map(m => { const h = new THREE.Group(); h.add(m.g); h.visible = false; scene.add(h); return h; });
@@ -48,7 +48,7 @@ function resize() {
 
 /* ---------- left UI ---------- */
 const txtIn = $('#txtIn'), txtOut = $('#txtOut'), countEl = $('#count'), segs = $('#segs'), gPath = $('#gPath'), gLabel = $('#gLabel');
-const bgEl = $('#bg'), wipeEl = $('#wipe'), tilt = $('#tilt'), tape = $('#tape'), dot = $('#dot'), pulse = $('#pulse');
+const logoImg = $('.logo img'), bgEl = $('#bg'), wipeEl = $('#wipe'), tilt = $('#tilt'), tape = $('#tape'), dot = $('#dot'), pulse = $('#pulse');
 for (let i = 0; i < N; i++) segs.appendChild(document.createElement('i'));
 function content(s) { return '<h2 class="title" data-t="' + s.title + '">' + s.title + '</h2><p class="desc">' + s.desc + '</p><p class="stats"><b>◆</b> ' + s.stats + '</p>' + (s.kp ? '<p class="kp">' + s.kp + '</p>' : ''); }
 let titleSize = 150;
@@ -56,7 +56,7 @@ const mctx = document.createElement('canvas').getContext('2d');
 function fitTitle() {
   const left = $('.left'); const cs = getComputedStyle(left); const avail = left.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const maxPx = window.innerWidth <= 900 ? 104 : Math.min(170, window.innerHeight * 0.17);
-  mctx.font = '900 100px Inter, sans-serif';
+  mctx.font = '900 100px "Inter Tight", Inter, sans-serif';
   document.querySelectorAll('.title').forEach(t => { const s = t.dataset.t || t.textContent; const w = mctx.measureText(s).width - 0.05 * 100 * s.length;
     t.style.fontSize = Math.max(36, Math.min(maxPx, avail / w * 100 * 0.96)).toFixed(1) + 'px'; });
 }
@@ -125,6 +125,7 @@ function frame() {
   document.documentElement.style.background = s.color;
   const dark = (ps && dt < 0.2) ? ps.dark : s.dark;
   document.documentElement.classList.toggle('dark', dark);
+  logoImg.src = 'assets/logo-ink.png';
   // text
   const o = clamp(dt / 0.28); txtOut.style.opacity = ps ? (1 - o).toFixed(3) : '0'; txtOut.style.transform = 'translateY(' + (-o * 46).toFixed(1) + 'px)';
   const ii = eOut(clamp((dt - 0.1) / 0.4)); txtIn.style.opacity = ii.toFixed(3); txtIn.style.transform = 'translateY(' + ((1 - ii) * 40).toFixed(1) + 'px)';

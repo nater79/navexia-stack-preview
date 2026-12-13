@@ -12,14 +12,14 @@ function brushed() {
 export function materials() {
   const br = brushed();
   return {
-    satinW: new THREE.MeshPhysicalMaterial({ color: 0xF1F1EE, roughness: .42, clearcoat: .35, clearcoatRoughness: .45 }),
-    satinD: new THREE.MeshPhysicalMaterial({ color: 0x2A2C33, roughness: .5, clearcoat: .25, clearcoatRoughness: .5 }),
-    matteO: new THREE.MeshStandardMaterial({ color: 0xF0642E, roughness: .62 }),
-    metal: new THREE.MeshStandardMaterial({ color: 0xC9CDD3, metalness: .9, roughness: .34, roughnessMap: br }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xD8AC4A, metalness: .9, roughness: .3, roughnessMap: br }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x1B1C20, roughness: .85 }),
-    glowO: new THREE.MeshStandardMaterial({ color: 0xFF6A2B, emissive: 0xFF5A1F, emissiveIntensity: 2.2 }),
-    glowG: new THREE.MeshStandardMaterial({ color: 0x37E28A, emissive: 0x22D07A, emissiveIntensity: 2 }),
+    satinW: new THREE.MeshPhysicalMaterial({ color: 0xF7F7F5, roughness: .42, clearcoat: .35, clearcoatRoughness: .45 }),
+    satinD: new THREE.MeshPhysicalMaterial({ color: 0x0A2D4C, roughness: .5, clearcoat: .25, clearcoatRoughness: .5 }),
+    matteO: new THREE.MeshStandardMaterial({ color: 0x20B7B4, roughness: .62 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0xC9D0D3, metalness: .9, roughness: .34, roughnessMap: br }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xE7B871, metalness: .9, roughness: .3, roughnessMap: br }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x081521, roughness: .85 }),
+    glowO: new THREE.MeshStandardMaterial({ color: 0x20B7B4, emissive: 0x20B7B4, emissiveIntensity: 1.8 }),
+    glowG: new THREE.MeshStandardMaterial({ color: 0x5FD6D2, emissive: 0x5FD6D2, emissiveIntensity: 1.6 }),
     glowW: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.3 }),
   };
 }
@@ -59,14 +59,14 @@ function siteTex() {
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 1024);
   for (let p = 0; p < 2; p++) {
     const o = p * 512;
-    g.fillStyle = '#111317'; g.fillRect(0, o, 512, 44);
-    g.fillStyle = '#FF6A2B'; g.fillRect(16, o + 12, 20, 20);
+    g.fillStyle = '#05223B'; g.fillRect(0, o, 512, 44);
+    g.fillStyle = '#20B7B4'; g.fillRect(16, o + 12, 20, 20);
     g.fillStyle = '#9aa0a8'; for (let i = 0; i < 4; i++) g.fillRect(300 + i * 48, o + 19, 34, 6);
-    g.fillStyle = '#111317'; g.fillRect(24, o + 80, 300, 30); g.fillRect(24, o + 120, 220, 30);
+    g.fillStyle = '#05223B'; g.fillRect(24, o + 80, 300, 30); g.fillRect(24, o + 120, 220, 30);
     g.fillStyle = '#c4c8ce'; g.fillRect(24, o + 168, 260, 8); g.fillRect(24, o + 184, 200, 8);
-    g.fillStyle = '#FF6A2B'; g.fillRect(24, o + 214, 110, 30);
+    g.fillStyle = '#20B7B4'; g.fillRect(24, o + 214, 110, 30);
     g.fillStyle = '#e9ebef'; g.fillRect(352, o + 76, 136, 168);
-    for (let i = 0; i < 3; i++) { g.strokeStyle = '#d3d6db'; g.lineWidth = 2; g.strokeRect(24 + i * 160, o + 280, 144, 190); g.fillStyle = i === 1 ? '#37E28A' : '#2B3FF0'; g.fillRect(38 + i * 160, o + 296, 40, 40); g.fillStyle = '#c4c8ce'; g.fillRect(38 + i * 160, o + 356, 110, 8); g.fillRect(38 + i * 160, o + 372, 84, 8); }
+    for (let i = 0; i < 3; i++) { g.strokeStyle = '#d3d6db'; g.lineWidth = 2; g.strokeRect(24 + i * 160, o + 280, 144, 190); g.fillStyle = i === 1 ? '#5FD6D2' : '#0A2D4C'; g.fillRect(38 + i * 160, o + 296, 40, 40); g.fillStyle = '#c4c8ce'; g.fillRect(38 + i * 160, o + 356, 110, 8); g.fillRect(38 + i * 160, o + 372, 84, 8); }
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 0.5); return t;
 }
@@ -94,7 +94,7 @@ function access(M) {
   const g = new THREE.Group();
   put(g, RB(2.7, 0.16, 1.8, 0.07, M.satinD), 0, 0.08, 0);
   put(g, RB(1.15, 0.36, 0.95, 0.14, M.satinW), -0.45, 0.34, 0);
-  const [c, x] = canvas(256, 200); x.fillStyle = '#F1F1EE'; x.fillRect(0, 0, 256, 200); x.fillStyle = '#1b1c20'; x.font = '700 64px Inter, sans-serif'; x.fillText('Tab', 40, 120); x.fillRect(170, 80, 40, 8); x.beginPath(); x.moveTo(205, 66); x.lineTo(225, 84); x.lineTo(205, 102); x.fill();
+  const [c, x] = canvas(256, 200); x.fillStyle = '#F7F7F5'; x.fillRect(0, 0, 256, 200); x.fillStyle = '#05223B'; x.font = '700 64px "Inter Tight", sans-serif'; x.fillText('Tab', 40, 120); x.fillRect(170, 80, 40, 8); x.beginPath(); x.moveTo(205, 66); x.lineTo(225, 84); x.lineTo(205, 102); x.fill();
   const lt = new THREE.CanvasTexture(c); lt.colorSpace = THREE.SRGBColorSpace;
   const lab = put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.66), new THREE.MeshStandardMaterial({ map: lt, roughness: .5 })), -0.45, 0.523, 0); lab.rotation.x = -Math.PI / 2;
   const sh = rrShape(1.5, 1.3, 0.24); sh.holes.push(rrShape(1.38, 1.18, 0.19));
@@ -126,8 +126,8 @@ function software(M) {
 }
 function docTex() {
   const [c, g] = canvas(256, 192); g.fillStyle = '#fbfbf9'; g.fillRect(0, 0, 256, 192);
-  g.fillStyle = '#1b1c20'; g.fillRect(18, 16, 120, 12); g.fillStyle = '#c4c8ce'; for (let i = 0; i < 7; i++) g.fillRect(18, 44 + i * 16, 150 + (i * 37) % 60, 6);
-  g.strokeStyle = '#FF6A2B'; g.lineWidth = 3; g.strokeRect(14, 88, 200, 22); g.fillStyle = '#22C55E'; g.beginPath(); g.arc(226, 26, 12, 0, 7); g.fill();
+  g.fillStyle = '#05223B'; g.fillRect(18, 16, 120, 12); g.fillStyle = '#c4c8ce'; for (let i = 0; i < 7; i++) g.fillRect(18, 44 + i * 16, 150 + (i * 37) % 60, 6);
+  g.strokeStyle = '#20B7B4'; g.lineWidth = 3; g.strokeRect(14, 88, 200, 22); g.fillStyle = '#20B7B4'; g.beginPath(); g.arc(226, 26, 12, 0, 7); g.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function docs(M) {
